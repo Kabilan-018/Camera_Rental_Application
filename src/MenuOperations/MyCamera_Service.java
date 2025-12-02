@@ -1,4 +1,4 @@
-package MenuOperations;
+ package MenuOperations;
 
 import java.util.Scanner;
 import java.util.TreeMap;
@@ -31,18 +31,28 @@ public class MyCamera_Service {
 	            case 1:
 	            	System.out.print("ENTER THE CAMERA ID: ");
 	                int id = sc.nextInt();
-	                System.out.print("ENTER THE CAMERA BRAND: ");
-	                String brand = sc.next();
-	                System.out.print("ENTER THE CAMERA MODEL: ");
-	                String model = sc.next();
-	                System.out.print("ENTER THE CAMERA PRICE(PER DAY): ");
-	                double price = sc.nextDouble();
-	                Camera_Status status = Camera_Status.AVAILABLE;
+	                
+	                if(items.containsKey(id)) {
+	                	System.out.println("--------------------------------------------------------------------------------------");
+		                System.out.println(" THE CAMERA ID HAS BEEN ALREADY AVIALABLE IN THE LIST , PLEASE PROVIDE DIFFERENT ID");
+		                System.out.println("--------------------------------------------------------------------------------------");
+	                }
+	                
+	                else {
+	                	System.out.print("ENTER THE CAMERA BRAND: ");
+		                String brand = sc.next();
+		                System.out.print("ENTER THE CAMERA MODEL: ");
+		                String model = sc.next();
+		                System.out.print("ENTER THE CAMERA PRICE(PER DAY): ");
+		                double price = sc.nextDouble();
+		                Camera_Status status = Camera_Status.AVAILABLE;
 
-	                items.put(id, new Camera(id, brand, model, price, status));
-	                System.out.println("-------------------------------------------------");
-	                System.out.println("  YOUR CAMERA HAS BEEN SUCCESSFULLY ADDED TO THE MENU");
-	                System.out.println("-------------------------------------------------");
+		                items.put(id, new Camera(id, brand, model, price, status));
+		                System.out.println("-------------------------------------------------");
+		                System.out.println("  YOUR CAMERA HAS BEEN SUCCESSFULLY ADDED TO THE MENU");
+		                System.out.println("-------------------------------------------------");
+	                }
+	          
 	                break;
 	                
 	            case 2:

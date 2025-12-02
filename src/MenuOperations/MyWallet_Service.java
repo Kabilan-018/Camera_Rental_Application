@@ -20,12 +20,19 @@ public class MyWallet_Service {
 	    	 System.out.print("ENTER THE AMOUNT TO DEPOSIT: INR. ");
 	         double depositAmount = sc.nextDouble();
 	         
-	         walletAmount += depositAmount;
-	         System.out.println("-------------------------------------------------");
-	         System.out.println("WALLET UPDATED SUCCESSFULLY!");
-	         System.out.println("YOUR CURRENT WALLET BALANCE: INR. " + walletAmount);
-	         System.out.println("-------------------------------------------------");
-	         
+	         if(depositAmount < 0) {
+	        	 System.out.println("-------------------------------------------------");
+		         System.out.println("THE ENTERED AMOUNT IS INVALID....! TRY AGAIN.!");
+		         System.out.println("-------------------------------------------------");
+	         }
+	         else {
+	        	 walletAmount += depositAmount;
+		         System.out.println("-------------------------------------------------");
+		         System.out.println("WALLET UPDATED SUCCESSFULLY!");
+		         System.out.println("YOUR CURRENT WALLET BALANCE: INR. " + walletAmount);
+		         System.out.println("-------------------------------------------------");
+	         }
+	        
 	     }
 	     else {
 	    	 System.out.println("-------------------------------------------------");

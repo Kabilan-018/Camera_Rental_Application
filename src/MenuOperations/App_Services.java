@@ -38,7 +38,7 @@ public class App_Services {
 		        	WalletAmount = MyWallet_Service.MyWallet(WalletAmount);
 		        	break;
 		        case 5:
-		        	System.out.println("THE APPLICATION IS CLOSED.......................!");
+		        	System.out.println("THE APPLICATION IS CLOSED........................!");
 		        	break;	
 	        }
 	        if(option >= 5) {
